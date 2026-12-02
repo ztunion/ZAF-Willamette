@@ -247,6 +247,6 @@ Timing matters too. Non-human identities, including service accounts, CI/CD pipe
 \[19\] The Hacker News (contributed by GitGuardian), "Credential Remediation Is Slow When You Don't Know What Will Break," November 25, 2026. https://thehackernews.com/2026/11/credential-remediation-is-slow-when-you.html
 
 ##
-michael@ztunion.com
-<br>
 © 2026 ZTUnion LLC. All rights reserved.
+<br>
+michael@ztunion.com
