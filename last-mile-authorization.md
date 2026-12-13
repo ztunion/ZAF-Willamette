@@ -2,17 +2,15 @@
 
 *Security model and assessment criteria for automation and AI agents*
 
-**Version 1.0** · September 27, 2026
-
-Michael Pak · michael@ztunion.com
-
-© 2026 ZTUNION LLC. All rights reserved.
+September 27, 2026 · ZTUnion LLC
 
 # Abstract
 
 Confirming who is acting, and what they are generally allowed to do, is not the same as authorizing the specific action they are about to take. In February 2025, attackers stole about \$1.5 billion from the Bybit exchange: its authorized signers approved what their screens showed as a routine transfer, but the transaction they signed gave the attackers control of the wallet. In 2026, security researchers showed that an AI agent asked to review a firewall log could be steered by text planted in that log into changing DNS records in their test accounts, using a valid credential. In both cases, the system accepted who was acting; what was missing was a check on what was actually done. AI agents make this urgent, because they choose actions at runtime under authority granted in advance. The problem is older than AI: most of the incidents this paper maps involve no AI. Identity is not authority. Possession is not permission.
 
 This paper defines *last-mile authorization*: checking the specific action after software has chosen it, but at a point where its effect can still be refused. The principle is not new. Security research established decades ago that every access must be checked when it happens (the reference monitor and complete mediation), that changes must go through approved procedures (Clark-Wilson), and that a component holding legitimate authority can be tricked into using it for someone else (Hardy's confused deputy). Operating systems, card payments, and classified systems already build these controls in; the failures examined here occur where they were not applied. The paper turns that prior art into ten questions an architect can ask of a deployment, each with a test that shows when the answer is wrong. Each result covers one declared kind of action and its effect, not a whole product, and claims no more than its evidence shows. The paper applies the method to a production DNS change and runs it on a lab version of that path; assessments of running deployments remain to be done.
+
+<br>
 
 # Introduction
 
@@ -1494,3 +1492,8 @@ The author, Michael Pak, is the founder of ZTUnion LLC, which develops Zero Trus
 102. AppOmni. “Salesloft Drift–Salesforce Breach (UNC6395): Why Salesforce OAuth Integrations Are a Growing Risk.” May 6, 2026\. [https://appomni.com/blog/drift-breach-salesforce-unc6395-saas-prevention/](https://appomni.com/blog/drift-breach-salesforce-unc6395-saas-prevention/)
 
 103. Harrison, Michael A., Walter L. Ruzzo, and Jeffrey D. Ullman. “Protection in Operating Systems.” *Communications of the ACM*, Vol. 19, No. 8, August 1976, pp. 461–471. [https://doi.org/10.1145/360303.360333](https://doi.org/10.1145/360303.360333)
+
+##
+© 2026 ZTUNION LLC. All rights reserved.
+Contact: info@ztunion.com
+
