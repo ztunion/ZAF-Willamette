@@ -17,7 +17,7 @@ fully known in advance, so each one has to be authorized when it is made.
 ZAF is designed to act as the security gatekeeper for API requests. It sits at the last mile, between
 the application or agent and the provider. Each request is verified outside the application against
 what the credential owner has authorized, and only a verified request takes effect. The real provider 
-redential stays in managed escrow. The application holds only a virtual credential,
+credential stays in managed escrow. The application holds only a virtual credential,
 so the real one can't be stolen from it. ZAF substitutes the real credential at the point of use,
 and only for a verified request. Every request that uses the credential goes through ZAF.
 This is how ZAF delivers complete mediation. When an agent makes a wrong decision or is manipulated,
@@ -30,8 +30,7 @@ see Introduction to ZAF ([Introduction to ZAF.md](Introduction%20to%20ZAF.md)).
 
 For a comprehensive view of last-mile authorization, see From Complete Mediation to Last-Mile Authorization ([last-mile-authorization.md](last-mile-authorization.md)).
 
-In this reference implementation, applications use a virtual API key instead of storing a real provider key. The MITM Proxy intercepts the outbound request and sends the virtual key and request metadata to the Credential Management Service (CMS) gRPC service. Only if the request is verified does the CMS return the corresponding real provider credential; the proxy replaces the virtual key with it and forwards the request to the provider. An unverified request never reaches the provider.
-
+In this reference implementation, applications use a virtual API key instead of storing a real provider key. The MITM Proxy intercepts the outbound request and uses the virtual key to get its policy from the Credential Management Service (CMS) gRPC service. The proxy checks the request against that policy. Only if the request is verified does the proxy get the real provider credential from the CMS, replace the virtual key with it, and forward the request to the provider. If a request is not verified, the proxy does not add the real credential. In the current implementation, the request is still forwarded with the virtual key, which the provider should reject. ZAF's design also lets the owner configure the proxy to block unverified requests. Willamette does not include that setting yet.
 
 ## License
 ZAF Willamette is released under the terms in [LICENSE.md](LICENSE.md), with
